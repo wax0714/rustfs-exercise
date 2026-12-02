@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RustFS Storage Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>File Storage Demo</h1>
+        <p class="subtitle">
+          Two backend servers &mdash; compare isolated local disk vs. shared RustFS object storage.
+        </p>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="tablist" aria-label="Storage Mode">
+          <button id="mode-local" class="mode-btn active" type="button">
+            Local Disk
+          </button>
+          <button id="mode-s3" class="mode-btn" type="button">
+            RustFS (S3)
+          </button>
+        </div>
+        <a
+          class="console-link"
+          href="http://localhost:9001"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          RustFS Console :9001 &rarr;
+        </a>
+      </div>
+    </header>
+
+    <section id="status-bar" class="status-bar" aria-live="polite">
+      Ready. Upload a file to <strong>Server A</strong> and check if <strong>Server B</strong> can see it.
+    </section>
+
+    <main class="grid">
+      <!-- Server A Panel -->
+      <section class="panel" data-server="a">
+        <div class="panel-header">
+          <div>
+            <h2>Server A</h2>
+            <code class="endpoint">http://localhost:4001</code>
+          </div>
+          <span class="badge" id="badge-a">Local Disk</span>
+        </div>
+
+        <form class="upload-form" id="form-a">
+          <input type="file" id="file-a" required />
+          <button type="submit">Upload</button>
+        </form>
+
+        <div class="list-header">
+          <span id="count-a">0 files</span>
+          <button type="button" class="secondary" id="refresh-a">Refresh</button>
+        </div>
+        <ul class="file-list" id="list-a"></ul>
+      </section>
+
+      <!-- Server B Panel -->
+      <section class="panel" data-server="b">
+        <div class="panel-header">
+          <div>
+            <h2>Server B</h2>
+            <code class="endpoint">http://localhost:4002</code>
+          </div>
+          <span class="badge" id="badge-b">Local Disk</span>
+        </div>
+
+        <form class="upload-form" id="form-b">
+          <input type="file" id="file-b" required />
+          <button type="submit">Upload</button>
+        </form>
+
+        <div class="list-header">
+          <span id="count-b">0 files</span>
+          <button type="button" class="secondary" id="refresh-b">Refresh</button>
+        </div>
+        <ul class="file-list" id="list-b"></ul>
+      </section>
+    </main>
+
+    <!-- Minimal Inline Media Player (Enabled in Code-Along Step 5) -->
+    <section id="player-section" class="player-section hidden">
+      <div class="player-header">
+        <div>
+          <strong id="player-title">Media Stream</strong>
+          <span class="muted" id="player-meta"></span>
+        </div>
+        <div class="player-actions">
+          <button type="button" class="secondary" id="player-close">Close</button>
+        </div>
+      </div>
+      <div id="player-container" class="player-container"></div>
+      <div class="player-url">
+        <span>Presigned Stream URL:</span>
+        <code id="player-url"></code>
+      </div>
+    </section>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
